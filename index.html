@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volux - Automatización con IA</title>
+  <meta name="description" content="Volux automatiza la atención al cliente, las citas y las tareas repetitivas de tu negocio con IA. Agentes de WhatsApp, reservas y recordatorios para clínicas, restaurantes, talleres, inmobiliarias y comercios.">
+  <meta name="theme-color" content="#1c1710">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Volux - Automatización con IA">
+  <meta property="og:description" content="Asistentes con IA que atienden a tus clientes, gestionan tus citas y se encargan de lo repetitivo.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23eaac55'/%3E%3Cstop offset='1' stop-color='%23cf613c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M9 10l7 13 7-13' fill='none' stroke='%231c1710' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Saltar al contenido</a>
+
+  <!-- ═════════════ HEADER ═════════════ -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="#home" class="logo" aria-label="Volux, ir al inicio">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5l8 14 8-14"/></svg>
+        </span>
+        Volux
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+        <span><span class="bar"></span><span class="bar"></span><span class="bar"></span></span>
+      </button>
+
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#services">Servicios</a>
+        <a href="#sectors">Sectores</a>
+        <a href="#process">Cómo funciona</a>
+        <a href="#examples">Ejemplos</a>
+        <a href="#faq">Preguntas</a>
+        <a href="#contact" class="btn btn-primary">¿Hablamos?</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+
+    <!-- ═════════════ HERO ═════════════ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container">
+        <div>
+          <span class="badge reveal"><span class="dot" aria-hidden="true"></span>Automatización con IA para negocios locales</span>
+          <h1 id="hero-title" class="reveal" data-delay="1">Tu negocio responde por ti, <span class="grad-text">a cualquier hora.</span></h1>
+          <p class="lead reveal" data-delay="2">Creamos asistentes con IA que atienden a tus clientes, gestionan tus citas y se encargan de lo repetitivo, para que tú te dediques a lo que de verdad importa.</p>
+          <div class="hero-ctas reveal" data-delay="3">
+            <a href="#contact" class="btn btn-primary">
+              Quiero automatizar mi negocio
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#examples" class="btn btn-ghost">Ver ejemplos</a>
+          </div>
+          <ul class="hero-points reveal" data-delay="3">
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Atención 24/7</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sin conocimientos técnicos</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Con tus herramientas actuales</li>
+          </ul>
+        </div>
+
+        <!-- Conversation simulation (decorative). The use cases rotate with JavaScript;
+             this content is what shows if JS fails to load. Edit the cases in the SCENES list in script.js. -->
+        <div class="chat-wrap reveal" id="chat-wrap" data-delay="2">
+          <div class="chat" id="chat" role="img" aria-label="Ejemplo animado: negocios como una clínica de fisioterapia, una inmobiliaria, un taller, un restaurante o una tienda reciben un mensaje por WhatsApp y el asistente de IA lo resuelve al momento.">
+            <div class="chat-head" aria-hidden="true">
+              <div class="chat-avatar" id="chat-avatar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></div>
+              <div>
+                <div class="chat-name" id="chat-name">Fisio Equilibrio</div>
+                <div class="chat-state">● Asistente IA en línea</div>
+              </div>
+            </div>
+            <div class="chat-body" id="chat-body" aria-hidden="true">
+              <div class="msg in">Hola, ¿tenéis hueco mañana por la tarde para un masaje de espalda?<time>22:47</time></div>
+              <div class="msg out">¡Hola! Mañana tengo libre a las 17:00 y a las 18:30. ¿Cuál te viene mejor?<time>22:47</time></div>
+              <div class="msg in">A las 18:30 perfecto<time>22:48</time></div>
+              <div class="msg out">Hecho ✅ Masaje mañana a las 18:30. Te enviaré un recordatorio 2 horas antes.<time>22:48</time></div>
+            </div>
+            <div class="chat-tag" id="chat-tag" aria-hidden="true">
+              <span class="ico" id="chat-tag-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+              <span><span id="chat-tag-title">Cita añadida al calendario</span><small id="chat-tag-sub">Fuera de horario, sin intervención</small></span>
+            </div>
+          </div>
+          <button type="button" class="chat-pause" id="chat-pause" aria-pressed="false" aria-label="Pausar animación del ejemplo">
+            <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Industries ticker -->
+    <div class="strip" aria-hidden="true">
+      <div class="marquee">
+        <ul><li>Clínicas</li><li>Restaurantes</li><li>Talleres</li><li>Inmobiliarias</li><li>Comercios</li><li>Centros de estética</li><li>Academias</li><li>Gimnasios</li></ul>
+        <ul><li>Clínicas</li><li>Restaurantes</li><li>Talleres</li><li>Inmobiliarias</li><li>Comercios</li><li>Centros de estética</li><li>Academias</li><li>Gimnasios</li></ul>
+      </div>
+    </div>
+
+    <!-- ═════════════ SERVICES ═════════════ -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Servicios</span>
+          <h2 id="services-title">Menos tareas repetitivas, <span class="grad-text">más clientes atendidos</span></h2>
+          <p>Montamos automatizaciones a medida que trabajan con lo que ya usas: WhatsApp, tu email, tu agenda y tus hojas de cálculo.</p>
+        </div>
+
+        <div class="services">
+          <article class="card featured reveal">
+            <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg></div>
+            <h3>Atención al cliente con IA</h3>
+            <p>Un asistente que responde por WhatsApp, web o Instagram a cualquier hora, con la información de tu negocio y tu forma de hablar.</p>
+          </article>
+          <article class="card reveal" data-delay="1">
+            <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></div>
+            <h3>Reservas y citas</h3>
+            <p>Tus clientes reservan, cambian o cancelan solos, y todo aparece en tu calendario sin que levantes el teléfono.</p>
+          </article>
+          <article class="card reveal" data-delay="2">
+            <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+            <h3>Recordatorios automáticos</h3>
+            <p>Avisos de cita, seguimiento de presupuestos y mensajes después de la visita para reducir las ausencias.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+            <h3>Tareas de oficina</h3>
+            <p>Facturas, pedidos, fichas de clientes y hojas de cálculo que se rellenan solas, sin copiar y pegar.</p>
+          </article>
+          <article class="card reveal" data-delay="1">
+            <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 13v2M15 13v2"/></svg></div>
+            <h3>Agentes de IA a medida</h3>
+            <p>Asistentes que consultan tus datos, clasifican consultas, cualifican contactos y te pasan solo lo importante.</p>
+          </article>
+          <article class="card reveal" data-delay="2">
+            <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+            <h3>Integraciones</h3>
+            <p>Conectamos tus herramientas para que hablen entre sí: CRM, Google, TPV, formularios, email y más.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════ SECTORS ═════════════ -->
+    <section class="section sectors-wrap" id="sectors" aria-labelledby="sectors-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Sectores</span>
+          <h2 id="sectors-title">Pensado para negocios como el tuyo</h2>
+          <p>Cada negocio tiene sus tareas repetitivas. Estas son algunas de las que más tiempo ahorran.</p>
+        </div>
+
+        <div class="sectors reveal">
+          <div class="tabs-list" role="tablist" aria-label="Sectores">
+            <button class="tab" role="tab" id="tab-clinic" aria-controls="panel-clinic" aria-selected="true"><span class="emoji" aria-hidden="true">🩺</span>Clínicas</button>
+            <button class="tab" role="tab" id="tab-restaurant" aria-controls="panel-restaurant" aria-selected="false" tabindex="-1"><span class="emoji" aria-hidden="true">🍽️</span>Restaurantes</button>
+            <button class="tab" role="tab" id="tab-garage" aria-controls="panel-garage" aria-selected="false" tabindex="-1"><span class="emoji" aria-hidden="true">🔧</span>Talleres</button>
+            <button class="tab" role="tab" id="tab-real-estate" aria-controls="panel-real-estate" aria-selected="false" tabindex="-1"><span class="emoji" aria-hidden="true">🏠</span>Inmobiliarias</button>
+            <button class="tab" role="tab" id="tab-shop" aria-controls="panel-shop" aria-selected="false" tabindex="-1"><span class="emoji" aria-hidden="true">🛍️</span>Comercios</button>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-clinic" aria-labelledby="tab-clinic" tabindex="0">
+            <h3>Clínicas y centros de salud</h3>
+            <p>Agenda llena y menos llamadas en recepción.</p>
+            <ul class="checks">
+              <li>Citas por WhatsApp a cualquier hora</li>
+              <li>Recordatorios para reducir ausencias</li>
+              <li>Respuestas a dudas frecuentes y precios</li>
+              <li>Formularios previos a la consulta</li>
+              <li>Seguimiento después del tratamiento</li>
+              <li>Petición de reseñas a pacientes satisfechos</li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-restaurant" aria-labelledby="tab-restaurant" tabindex="0" hidden>
+            <h3>Restaurantes y hostelería</h3>
+            <p>Reservas y pedidos sin interrumpir el servicio.</p>
+            <ul class="checks">
+              <li>Reservas de mesa automáticas</li>
+              <li>Confirmación y recordatorio de reserva</li>
+              <li>Carta, alérgenos y horarios al instante</li>
+              <li>Pedidos para llevar por WhatsApp</li>
+              <li>Gestión de eventos y grupos</li>
+              <li>Petición de reseñas tras la visita</li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-garage" aria-labelledby="tab-garage" tabindex="0" hidden>
+            <h3>Talleres</h3>
+            <p>Clientes informados sin dejar la herramienta.</p>
+            <ul class="checks">
+              <li>Citas para revisión y reparación</li>
+              <li>Aviso automático cuando el coche está listo</li>
+              <li>Envío y seguimiento de presupuestos</li>
+              <li>Recordatorio de ITV y mantenimiento</li>
+              <li>Registro de vehículos y clientes</li>
+              <li>Respuestas a consultas de precios</li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-real-estate" aria-labelledby="tab-real-estate" tabindex="0" hidden>
+            <h3>Inmobiliarias</h3>
+            <p>Responde antes que nadie a cada interesado.</p>
+            <ul class="checks">
+              <li>Respuesta inmediata a los contactos de los portales</li>
+              <li>Cualificación de compradores e inquilinos</li>
+              <li>Agenda de visitas automática</li>
+              <li>Fichas de inmuebles enviadas al momento</li>
+              <li>Seguimiento de contactos sin olvidos</li>
+              <li>Informes para propietarios</li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-shop" aria-labelledby="tab-shop" tabindex="0" hidden>
+            <h3>Comercios</h3>
+            <p>Vende más sin pasar el día pegado al móvil.</p>
+            <ul class="checks">
+              <li>Consultas de stock, tallas y horarios</li>
+              <li>Avisos de pedido listo para recoger</li>
+              <li>Gestión de cambios y devoluciones</li>
+              <li>Campañas a tus clientes por WhatsApp</li>
+              <li>Pedidos sincronizados con tu hoja o TPV</li>
+              <li>Programa de fidelización automático</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════ PROCESS ═════════════ -->
+    <section class="section" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Cómo funciona</span>
+          <h2 id="process-title">Un proceso claro, <span class="grad-text">paso a paso</span></h2>
+          <p>Tú nos cuentas cómo trabajas. Nosotros nos encargamos de la parte técnica.</p>
+        </div>
+        <ol class="steps">
+          <li class="step reveal"><h3>Charla inicial</h3><p>Vemos tu negocio y qué tareas te quitan más tiempo.</p></li>
+          <li class="step reveal" data-delay="1"><h3>Propuesta</h3><p>Te presentamos qué automatizar, cómo y cuánto cuesta.</p></li>
+          <li class="step reveal" data-delay="2"><h3>Puesta en marcha</h3><p>Lo montamos, lo probamos contigo y lo ajustamos a tu forma de trabajar.</p></li>
+          <li class="step reveal" data-delay="3"><h3>Acompañamiento</h3><p>Revisamos que todo funcione y lo mejoramos con el uso real.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ═════════════ CALLOUT ═════════════ -->
+    <section class="callout" aria-labelledby="callout-title">
+      <div class="container callout-inner">
+        <div class="reveal">
+          <h2 id="callout-title">Cada vez más negocios ya trabajan con IA. No te quedes atrás.</h2>
+          <p>Mientras unos dudan, otros ya responden a sus clientes a cualquier hora. Empezar es más rápido de lo que crees.</p>
+        </div>
+        <a href="#contact" class="btn btn-dark reveal" data-delay="1">
+          Quiero empezar
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ═════════════ EXAMPLES ═════════════ -->
+    <section class="section dark" id="examples" aria-labelledby="examples-title" hidden>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Ejemplos</span>
+          <h2 id="examples-title">Míralo funcionando</h2>
+          <p>Demostraciones reales de automatizaciones en negocios locales.</p>
+        </div>
+
+        <div class="carousel reveal" role="region" aria-roledescription="carrusel" aria-label="Vídeos de ejemplo">
+          <ul class="carousel-track" id="carousel-track" tabindex="0" aria-label="Desliza para ver más ejemplos">
+            <li class="slide" aria-roledescription="diapositiva" aria-label="1 de 6">
+              <div class="media"><span class="tag">Clínica</span>
+                <div class="ph"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Vídeo de ejemplo</div>
+              </div>
+              <h3>Citas por WhatsApp</h3>
+              <p>El asistente consulta la agenda y reserva en segundos.</p>
+            </li>
+            <li class="slide" aria-roledescription="diapositiva" aria-label="2 de 6">
+              <div class="media"><span class="tag">Restaurante</span>
+                <div class="ph"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Vídeo de ejemplo</div>
+              </div>
+              <h3>Reservas de mesa</h3>
+              <p>Confirmación y recordatorio automáticos para cada reserva.</p>
+            </li>
+            <li class="slide" aria-roledescription="diapositiva" aria-label="3 de 6">
+              <div class="media"><span class="tag">Taller</span>
+                <div class="ph"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Vídeo de ejemplo</div>
+              </div>
+              <h3>Aviso de coche listo</h3>
+              <p>El cliente recibe el aviso y el importe sin que llames.</p>
+            </li>
+            <li class="slide" aria-roledescription="diapositiva" aria-label="4 de 6">
+              <div class="media"><span class="tag">Inmobiliaria</span>
+                <div class="ph"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Vídeo de ejemplo</div>
+              </div>
+              <h3>Respuesta a los portales</h3>
+              <p>Cada contacto recibe respuesta y propuesta de visita al momento.</p>
+            </li>
+            <li class="slide" aria-roledescription="diapositiva" aria-label="5 de 6">
+              <div class="media"><span class="tag">Comercio</span>
+                <div class="ph"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Vídeo de ejemplo</div>
+              </div>
+              <h3>Pedidos sincronizados</h3>
+              <p>Los pedidos de WhatsApp llegan solos a tu hoja de cálculo.</p>
+            </li>
+            <li class="slide" aria-roledescription="diapositiva" aria-label="6 de 6">
+              <div class="media"><span class="tag">Oficina</span>
+                <div class="ph"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Vídeo de ejemplo</div>
+              </div>
+              <h3>Facturas automáticas</h3>
+              <p>Las facturas se leen, se clasifican y se archivan solas.</p>
+            </li>
+          </ul>
+
+          <div class="carousel-controls">
+            <div class="dots" id="carousel-dots" aria-label="Elegir ejemplo"></div>
+            <div class="arrows">
+              <button class="arrow" id="carousel-prev" aria-label="Ejemplo anterior" aria-controls="carousel-track">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button class="arrow" id="carousel-next" aria-label="Ejemplo siguiente" aria-controls="carousel-track">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photo gallery (placeholders) -->
+        <!-- Gallery hidden for now: remove the hidden attribute from the next two elements to show it. -->
+        <div class="gallery-head reveal" hidden>
+          <div>
+            <h3>En el día a día</h3>
+            <p>Fotos de proyectos, paneles y negocios con los que trabajamos.</p>
+          </div>
+        </div>
+        <div class="gallery reveal" hidden>
+          <div class="media g-big"><div class="ph"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Foto destacada</div></div>
+          <div class="media"><div class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Foto</div></div>
+          <div class="media g-tall"><div class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Foto vertical</div></div>
+          <div class="media"><div class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Foto</div></div>
+          <div class="media g-wide"><div class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Foto panorámica</div></div>
+          <div class="media"><div class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Foto</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════ FAQ ═════════════ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2 id="faq-title">Antes de empezar</h2>
+        </div>
+        <div class="faq reveal">
+          <details>
+            <summary>¿Necesito saber de tecnología?</summary>
+            <div class="answer"><p>No. Nos encargamos de montarlo todo y te explicamos cómo funciona con palabras sencillas. Tú solo tienes que contarnos cómo trabajas.</p></div>
+          </details>
+          <details>
+            <summary>¿Tengo que cambiar las herramientas que ya uso?</summary>
+            <div class="answer"><p>Normalmente no. Conectamos las automatizaciones a lo que ya tienes: WhatsApp, tu email, Google Calendar, tus hojas de cálculo o tu programa de gestión.</p></div>
+          </details>
+          <details>
+            <summary>¿Y si la IA responde algo que no debe?</summary>
+            <div class="answer"><p>El asistente solo usa la información que le damos de tu negocio y tiene límites claros. Cuando una consulta se sale de lo previsto, te la pasa a ti.</p></div>
+          </details>
+          <details>
+            <summary>¿Cuánto tarda en estar funcionando?</summary>
+            <div class="answer"><p>Depende de lo que quieras automatizar. Las automatizaciones sencillas pueden estar listas en pocos días. En la primera charla te damos un plazo concreto.</p></div>
+          </details>
+          <details>
+            <summary>¿Cuánto cuesta?</summary>
+            <div class="answer"><p>Cada negocio es distinto, así que preparamos un presupuesto cerrado después de ver qué necesitas. La primera charla no tiene coste ni compromiso.</p></div>
+          </details>
+          <details>
+            <summary>¿Qué pasa con los datos de mis clientes?</summary>
+            <div class="answer"><p>Los tratamos con cuidado y conforme al RGPD. Usamos proveedores con garantías de protección de datos y solo guardamos lo necesario para que la automatización funcione.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════ CONTACT ═════════════ -->
+    <section class="section sectors-wrap" id="contact" aria-labelledby="contact-title">
+      <div class="container contact">
+        <div class="contact-info reveal">
+          <span class="eyebrow">Contacto</span>
+          <h2 id="contact-title">Cuéntanos qué necesitas para tu <span class="grad-text">negocio</span></h2>
+          <p>Rellena el formulario y te respondemos en menos de 24 horas con ideas concretas para tu negocio.</p>
+        </div>
+
+        <div class="form-card reveal" data-delay="1" id="form-card">
+          <!--
+            FORM SUBMISSION (Web3Forms)
+            ─ access_key: your public Web3Forms access key (it is meant to be visible in the page).
+            ─ hCaptcha: enable it for this form in app.web3forms.com, otherwise the token is not verified.
+            ─ The CSP in _headers must allow web3forms.com and hcaptcha.com; see the notes in that file.
+          -->
+          <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <input type="hidden" name="access_key" value="bfb25c20-39cc-4fe3-a93a-7197997439fc">
+            <input type="hidden" name="subject" value="Nueva consulta desde la web de Volux">
+            <input type="hidden" name="from_name" value="Web de Volux">
+
+            <!-- Anti-spam (honeypot): people never see it. Web3Forms rejects the submission if
+                 "botcheck" arrives ticked; the script also checks it before sending. -->
+            <div class="hp" aria-hidden="true">
+              <label for="contact-extra">No marques esta casilla</label>
+              <input type="checkbox" id="contact-extra" name="botcheck" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="name">Nombre <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" autocomplete="name" maxlength="100" required aria-describedby="name-error">
+                <p class="error-msg" id="name-error"></p>
+              </div>
+              <div class="field">
+                <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" maxlength="254" inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="email-error">
+                <p class="error-msg" id="email-error"></p>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="phone">Teléfono o WhatsApp <span class="optional">(opcional)</span></label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="30" aria-describedby="phone-error">
+                <p class="error-msg" id="phone-error"></p>
+              </div>
+              <div class="field">
+                <label for="business">Tipo de negocio</label>
+                <select id="business" name="business_type">
+                  <option value="">Selecciona una opción</option>
+                  <option>Clínica</option>
+                  <option>Restaurante</option>
+                  <option>Taller</option>
+                  <option>Inmobiliaria</option>
+                  <option>Comercio</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="message">¿Qué te gustaría automatizar? <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" rows="5" maxlength="2000" required
+                        placeholder="Por ejemplo: contestar WhatsApp fuera de horario, recordar citas, pasar pedidos a una hoja de cálculo…"
+                        aria-describedby="message-error"></textarea>
+              <p class="error-msg" id="message-error"></p>
+            </div>
+
+            <div class="field">
+              <label class="consent" for="consent">
+                <input type="checkbox" id="consent" name="consent" value="Sí" required aria-describedby="consent-error consent-legal">
+                <span>Acepto que se traten mis datos para responder a esta consulta, según la
+                  <a href="privacy.html" target="_blank" rel="noopener">política de privacidad</a>.
+                  <span class="req" aria-hidden="true">*</span></span>
+              </label>
+              <p class="error-msg" id="consent-error"></p>
+              <p class="legal" id="consent-legal">
+                Responsable: Volux. Finalidad: responder a tu consulta. No cedemos tus datos a terceros salvo
+                obligación legal. Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo a <a mailto="hello@volux.dev">hello@volux.dev</a>
+              </p>
+            </div>
+
+            <!-- hCaptcha (rendered by the Web3Forms script, which uses Web3Forms' own public sitekey).
+                 The callbacks are defined in script.js. -->
+            <div class="field captcha-field">
+              <div class="h-captcha" data-captcha="true" data-lang="es" data-callback="voluxCaptchaSolved" data-expired-callback="voluxCaptchaExpired"></div>
+              <p class="error-msg" id="captcha-error" aria-live="polite"></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary submit" id="submit-btn" aria-busy="false">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="btn-label">Enviar</span>
+            </button>
+
+            <div class="status" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═════════════ FOOTER ═════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#home" class="logo" aria-label="Volux, ir al inicio">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5l8 14 8-14"/></svg>
+          </span>
+          Volux
+        </a>
+        <nav aria-label="Pie de página">
+          <a href="#services">Servicios</a>
+          <a href="#sectors">Sectores</a>
+          <a href="#process">Cómo funciona</a>
+          <!-- <a href="#examples">Ejemplos</a> -->
+          <a href="#contact">Contacto</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2025</span> Volux</span>
+        <!-- <a href="privacy.html">Política de privacidad</a> -->
+      </div>
+    </div>
+  </footer>
+
+  <!-- Web3Forms client script: renders the hCaptcha widget inside the form. -->
+  <script src="https://web3forms.com/client/script.js" async defer></script>
+
+</body>
+</html>

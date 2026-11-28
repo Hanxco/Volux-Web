@@ -1,0 +1,19 @@
+# Security headers. Cloudflare Pages and Netlify both read this file as-is.
+#
+# CSP notes:
+#  - The page has no inline scripts, inline styles or inline event handlers, so
+#    script-src and style-src are limited to the site itself plus the two services below.
+#  - Web3Forms: web3forms.com serves the client script that renders the captcha,
+#    api.web3forms.com receives the form (connect-src for fetch, form-action as a fallback).
+#  - hCaptcha (loaded by the Web3Forms script): its script, widget iframe, requests and
+#    styles come from hcaptcha.com and its subdomains.
+#  - img-src needs data: for the SVG icons embedded in styles.css and for the favicon.
+#  - Self-hosted videos work with media-src 'self'. To embed YouTube, also add:
+#      frame-src https://www.youtube-nocookie.com
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://web3forms.com https://hcaptcha.com https://*.hcaptcha.com; style-src 'self' https://hcaptcha.com https://*.hcaptcha.com; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src https://hcaptcha.com https://*.hcaptcha.com; connect-src https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com; form-action https://api.web3forms.com; base-uri 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  # Uncomment once the site is served over HTTPS on your own domain:
+  # Strict-Transport-Security: max-age=31536000

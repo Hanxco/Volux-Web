@@ -1,0 +1,33 @@
+# Claude Code (local settings, skills and session data)
+.claude/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Secrets: never commit keys or tokens (e.g. a Web3Forms access key kept in a local file)
+.env
+.env.*
+*.pem
+*.key
+
+# Hosting tools: local state created by the Cloudflare and Netlify CLIs
+.wrangler/
+.netlify/
+.dev.vars
+
+# Dependencies and build output, in case a build step is added later
+node_modules/
+dist/
+.cache/
+
+# Logs
+*.log
+npm-debug.log*
