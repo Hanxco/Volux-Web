@@ -4,13 +4,12 @@
 #   ./build.sh                          build and fail if anything is left to fix
 #   ALLOW_PLACEHOLDERS=1 ./build.sh     build anyway (for a test deploy)
 #
-# Only the files listed below are copied, so .claude/, the old CSS backup and other
+# Only the files listed below are copied, so .claude/, the old CSS backup, LANZAMIENTO.md and other
 # working files never reach the server.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-REQUIRED=(index.html styles.css script.js _headers)
-OPTIONAL=(privacy.html 404.html robots.txt sitemap.xml favicon.ico)
+REQUIRED=(index.html privacy.html 404.html styles.css script.js _headers robots.txt sitemap.xml favicon.svg favicon.ico apple-touch-icon.png og.png)
 
 problems=0
 warn() { echo "  ✗ $1"; problems=$((problems + 1)); }
@@ -21,7 +20,7 @@ for f in "${REQUIRED[@]}"; do
 done
 rm -rf dist && mkdir dist
 for f in "${REQUIRED[@]}"; do cp "$f" dist/; done
-for f in "${OPTIONAL[@]}"; do [ -f "$f" ] && cp "$f" dist/; done
+mkdir dist/fonts && cp fonts/*.woff2 fonts/OFL-*.txt dist/fonts/
 
 echo "Checking ..."
 
